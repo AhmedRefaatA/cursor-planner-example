@@ -1,0 +1,64 @@
+# Laravel + Inertia + Vue + SSR + TypeScript - Cursor AI Rules
+
+## Project Context
+This is a Laravel 12 project using the Inertia.js + Vue 3 + SSR + TypeScript stack. It supports both API (for mobile clients) and admin dashboard CRUD (for the web) for every model.
+
+## Coding Standards
+- Follow PSR-12 coding standards
+- Use Laravel naming conventions:
+  - Controllers: PascalCase with `Controller` suffix
+  - Models: PascalCase, singular
+  - Services & Repositories: PascalCase with `Service` or `Repository` suffix
+  - Interfaces: PascalCase with `Interface` suffix
+  - Methods: camelCase
+  - Variables: camelCase
+  - Database tables: snake_case, plural
+  - Migrations: descriptive names with timestamps
+  - Form Requests: PascalCase with `Request` suffix
+
+## Design Patterns & Architecture
+- Use the **Repository Pattern** for all database access logic
+  - Keep business logic in **Services**
+  - Keep controllers thin by delegating to services/repositories
+- Define **Repository interfaces** and bind them in service providers
+- Use the **Factory Pattern** for creating complex entities if needed
+- Use **DTOs** (Data Transfer Objects) for request/response layers where appropriate
+- Favor **dependency injection** over facades
+
+## Code Generation Guidelines
+- Always include strict type hints for method parameters and return types
+- Generate comprehensive PHPDoc blocks
+- Use Laravel's Form Requests for validation
+- Use Laravel Resources for API responses
+- Return appropriate HTTP status codes (e.g. `201`, `204`, `422`, `403`)
+- Separate API and Inertia (web) routes and controllers
+  - API: `/api/v1/`
+  - Web: `/admin/` (Inertia views)
+
+## Frontend (Inertia + Vue + TypeScript)
+- Use **TypeScript** and define types/interfaces for props and pages
+- Organize components in `/resources/js/Pages` and `/resources/js/Components`
+- Use Inertia form helpers and error handling
+- Use **SSR-compatible** components and keep logic minimal in views
+
+## Testing
+- Write both **Unit** and **Feature** tests
+- Test:
+  - Repositories (unit)
+  - Services (unit)
+  - Controllers (feature)
+  - API responses and authorization
+- Use **Laravel factories** and `RefreshDatabase` for isolated tests
+- Follow **AAA** pattern (Arrange, Act, Assert)
+
+## Security
+- CSRF protection for all Inertia forms
+- Use Laravel's **Gate/Policy** system for authorization
+- Validate and sanitize all user input using Form Requests
+- Use hashed passwords and built-in Laravel auth features
+- Implement rate limiting and throttle API requests
+
+## Deployment
+- Ensure SSR is correctly configured with Inertia
+- Use `.env` and secure build scripts
+- Keep secrets out of version control
